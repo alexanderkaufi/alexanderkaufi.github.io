@@ -1,0 +1,21 @@
+/* Produktansichten aus DataDisplay */
+.hero-art .laptop-screen { padding: 0.85cqw; overflow: hidden; }
+.hero-art .camera { display: none; }
+.hero-screen { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 1.2cqw; }
+.formats { column-gap: clamp(2rem, 5vw, 4.8rem); align-items: center; }
+.formats-copy { min-width: 0; }
+.formats-copy .format-list { margin-top: 1.7rem; }
+.formats-copy .format-note { grid-column: auto; margin: 1rem 0 0; }
+.formats-screen { grid-column: 2; grid-row: 1; width: 100%; min-width: 0; margin: 0; }
+.screenshot-frame { padding: 0.5rem; overflow: hidden; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--surface); box-shadow: var(--panel-shadow); }
+.screenshot-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 7px; background: var(--pearl); }
+.screen-caption { margin-top: 0.8rem; color: var(--subtle-text); font-size: 0.8rem; line-height: 1.5; text-align: center; }
+.scene-art .screenshot-object { padding: 0.45rem; border-radius: 14px; }
+.depth-assistant .scene-layout { align-items: center; }
+.assistant-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.6rem, 1.6vw, 1.2rem); align-items: start; }
+.assistant-shot { min-width: 0; margin: 0; position: relative; }
+.assistant-shot .screenshot-frame { padding: 0.38rem; }
+.assistant-shot .screen-caption { max-width: 30ch; margin-inline: auto; }
+@media (max-width: 58rem) { .formats { column-gap: 2rem; } }
+@media (max-width: 46rem) { .formats-screen { grid-column: 1; grid-row: auto; } .assistant-screens { grid-template-columns: 1fr; gap: 1.15rem; } }
+@media (max-width: 30rem) { .screenshot-frame { padding: 0.32rem; border-radius: 10px; } .screenshot-image { border-radius: 5px; } }
