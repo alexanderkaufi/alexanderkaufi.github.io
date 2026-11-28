@@ -1,9 +1,38 @@
 :root {
-    --white-color: #ffffff;
-    --grey-color: #aeb4a6;
+    /* Palette */
+    --bg-dark: #071214;
+    --bg-elevated: rgba(11, 26, 29, 0.86);
+    --white-color: #f4f7f5;
+    --grey-color: #c2ccc0;
+    --muted-color: rgba(244, 247, 245, 0.58);
     --green-color: #6bb98d;
+    --green-bright: #8ad6ab;
+    --green-dim: rgba(107, 185, 141, 0.16);
+    --border-subtle: rgba(244, 247, 245, 0.14);
+    --scene-glow: rgba(107, 185, 141, 0.16);
+
+    /* Unified velvety cinema easing curves (gentle start, unhurried settle) */
     --index: calc(1vw + 1vh);
-    --transition: cubic-bezier(0.1, -0.6, 0.2, 0);
-    --grid-width: 1140px;
+    --ease-camera: cubic-bezier(0.55, 0.06, 0.22, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Swiper synchronized curve */
+    --swiper-wrapper-transition-timing-function: var(--ease-camera);
+
+    /* Layout Grid */
+    --grid-width: 1200px;
     --grid-gutter: 1.5rem;
+}
+
+body[data-scene="0"] {
+    --scene-glow: rgba(107, 185, 141, 0.16);
+}
+
+body[data-scene="1"] {
+    --scene-glow: rgba(145, 182, 108, 0.18);
+}
+
+body[data-scene="2"] {
+    --scene-glow: rgba(74, 178, 152, 0.18);
 }
