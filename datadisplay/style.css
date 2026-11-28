@@ -422,8 +422,8 @@ h2 {
 .legend span:nth-child(3)::before { border-top: 2px dotted var(--series-south); }
 
 /* Das dunkle Dashboard setzt einen einzelnen Kontrastpunkt. */
-.depth-dashboard { padding-block: 1.5rem; }
-.depth-dashboard .scene-layout {
+.depth-table { padding-block: 1.5rem; }
+.depth-table .scene-layout {
   grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
   min-height: clamp(25rem, 59svh, 34rem);
   padding: clamp(2.7rem, 5vw, 5rem);
@@ -431,11 +431,11 @@ h2 {
   background: var(--graphite);
   color: #f5f7f9;
 }
-.depth-dashboard .depth-copy { grid-column: 2; grid-row: 1; }
-.depth-dashboard .scene-art { grid-column: 1; grid-row: 1; padding-inline: 0.35rem; }
-.depth-dashboard .category, .depth-dashboard .art-caption { color: #c2cbd4; }
-.depth-dashboard .depth-copy > p:last-child { color: #d2d8de; }
-.depth-dashboard .depth-background {
+.depth-table .depth-copy { grid-column: 2; grid-row: 1; }
+.depth-table .scene-art { grid-column: 1; grid-row: 1; padding-inline: 0.35rem; }
+.depth-table .category, .depth-table .art-caption { color: #c2cbd4; }
+.depth-table .depth-copy > p:last-child { color: #d2d8de; }
+.depth-table .depth-background {
   border-color: rgb(220 229 239 / 16%);
   background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgb(220 229 239 / 7%) 27px 28px);
   inset-inline: -2% 7%;
@@ -524,7 +524,7 @@ footer a span { margin-left: 0.35rem; }
   .hero-art { width: min(100%, 40rem); }
   .actions { justify-content: center; }
   .scene-layout { column-gap: 2rem; }
-  .depth-dashboard .scene-layout { padding: 2rem; }
+  .depth-table .scene-layout { padding: 2rem; }
 }
 @media (max-width: 46rem) {
   :root { --gutter: clamp(1.15rem, 5.5vw, 2rem); --header-height: 3.5rem; }
@@ -565,7 +565,7 @@ footer a span { margin-left: 0.35rem; }
   .workflow a { min-height: 2.85rem; padding: 0.5rem 0.8rem; font-size: 0.82rem; }
   .workflow a:nth-child(odd) { padding-left: 0; border-left: none; }
   .workflow a:nth-child(even) { padding-right: 0.15rem; }
-  .formats, .scene-layout, .depth-dashboard .scene-layout, .contact-layout { grid-template-columns: 1fr; }
+  .formats, .scene-layout, .depth-table .scene-layout, .contact-layout { grid-template-columns: 1fr; }
   .formats { row-gap: 1rem; }
   .format-note { grid-column: auto; }
   .format-list { margin-top: 0.35rem; }
@@ -573,10 +573,10 @@ footer a span { margin-left: 0.35rem; }
   .scene-art { width: min(100%, 36rem); justify-self: center; padding-inline: 0.25rem; }
   .depth-copy { max-width: 37rem; }
   .depth-copy h2 { margin-block: 0.6rem 0.85rem; }
-  .depth-dashboard { padding-block: 1rem; }
-  .depth-dashboard .scene-layout { padding: clamp(1.4rem, 5.5vw, 2.8rem); row-gap: 2.15rem; min-height: auto; border-radius: 12px; }
-  .depth-dashboard .depth-copy, .depth-dashboard .scene-art { grid-column: auto; grid-row: auto; }
-  .depth-dashboard .scene-art { padding-inline: 0; }
+  .depth-table { padding-block: 1rem; }
+  .depth-table .scene-layout { padding: clamp(1.4rem, 5.5vw, 2.8rem); row-gap: 2.15rem; min-height: auto; border-radius: 12px; }
+  .depth-table .depth-copy, .depth-table .scene-art { grid-column: auto; grid-row: auto; }
+  .depth-table .scene-art { padding-inline: 0; }
   .rank-plot > div { gap: 0.4rem; }
   .art-caption { margin-top: 1.5rem; }
   .contact-layout { align-items: start; }
