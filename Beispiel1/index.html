@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GROW — Zeitgenössische Raumbegrünung, organische Holzarchitektur und filigrane Botanik in einer mehrschichtigen 3D-Parallax-Erfahrung.">
+    <meta name="theme-color" content="#071214">
+    <title>GROW — Botanische Raumkonzepte &amp; 3D-Parallax</title>
+
+    <!-- Open Graph & Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:title" content="GROW — Botanische Raumkonzepte &amp; 3D-Parallax">
+    <meta property="og:description" content="Maßgeschneiderte Raumbegrünung, organische Holzstrukturen und kuratierte Botanik – interaktiv erleben.">
+    <meta property="og:image" content="img/og-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GROW — Botanische Raumkonzepte &amp; 3D-Parallax">
+    <meta name="twitter:description" content="Maßgeschneiderte Raumbegrünung, organische Holzstrukturen und kuratierte Botanik.">
+    <meta name="twitter:image" content="img/og-preview.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- Local Preloads (100% DSGVO-konform & Offline-fähig) -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin-wght-normal.woff2" crossorigin>
+    <link rel="preload" as="image" type="image/webp" href="img/slides/slide-1-layer-back.webp?v=5">
+    <link rel="preload" as="image" type="image/webp" href="img/slides/slide-1-layer-middle.webp?v=11">
+    <link rel="preload" as="image" type="image/webp" href="img/slides/slide-1-layer-front.webp?v=15">
+
+    <link rel="stylesheet" href="libs/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/main.css?v=7">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "InteriorDesigner",
+        "name": "GROW Studio",
+        "description": "Zeitgenössische Raumbegrünung, organische Holzarchitektur und kuratierte Botanik.",
+        "areaServed": ["München", "Zürich", "Wien"],
+        "image": "img/og-preview.jpg"
+    }
+    </script>
+
+    <noscript>
+        <style>
+            .preloader { display: none !important; }
+            .topline, .header-bottom, .scene-rail, .slider__layer-inner, .slide-content__inner {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
+
+    <script src="libs/swiper/swiper-bundle.min.js" defer></script>
+    <script src="libs/btn/anim-menu-btn.js" defer></script>
+    <script src="js/app.js?v=6" defer></script>
+</head>
+<body data-scene="0">
+
+    <a href="#main-stage" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <!-- Fast Intro Preloader (auto-hides as soon as Scene 1 WebP layers decode) -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader__brand">
+            <svg width="26" height="28" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+                <path d="M18 36C18 36 5 27.5 5 14.5C5 6.5 11.2 2 18 2C24.8 2 31 6.5 31 14.5C31 27.5 18 36 18 36Z" stroke="#6BB98D" stroke-width="2.4" fill="rgba(107, 185, 141, 0.16)"/>
+                <path d="M18 36V10" stroke="#F4F7F5" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="18" cy="36" r="2.8" fill="#6BB98D"/>
+            </svg>
+            <span>GROW</span>
+        </div>
+        <div class="preloader__bar">
+            <span class="preloader__fill" id="preloader-fill"></span>
+        </div>
+    </div>
+
+    <main id="main-stage" class="swiper slider" aria-label="Botanische 3D-Szenerie">
+
+        <!-- Subtle Ambient Depth Light Particles -->
+        <canvas class="ambient-particles" id="ambient-particles" aria-hidden="true"></canvas>
+
+        <!-- Persistent UI Layer decoupled from vertical slide transforms -->
+        <div class="slider-ui">
+            <div class="container header-wrapper">
+
+                <header class="topline">
+                    <div class="row">
+                        <div class="col col--center">
+                            <a href="#grow" class="logo" data-action="go-slide" data-slide="0" aria-label="GROW — Zur ersten Szene">
+                                <svg class="logo__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" fill="none" aria-hidden="true">
+                                    <g class="logo__emblem" transform="translate(2, 4)">
+                                        <path d="M18 34C18 34 6 26 6 14C6 6.5 12 2 18 2C24 2 30 6.5 30 14C30 26 18 34 18 34Z" stroke="#6BB98D" stroke-width="2.2" fill="rgba(107, 185, 141, 0.14)"/>
+                                        <path d="M18 34V10" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M18 22L24 16" stroke="#6BB98D" stroke-width="1.8" stroke-linecap="round"/>
+                                        <path d="M18 17L12 12" stroke="#6BB98D" stroke-width="1.8" stroke-linecap="round"/>
+                                        <circle cx="18" cy="34" r="2.5" fill="#6BB98D"/>
+                                    </g>
+                                    <text x="48" y="29" fill="#FFFFFF" font-family="'Montserrat', sans-serif" font-weight="800" font-size="21" letter-spacing="8">GROW</text>
+                                    <circle class="logo__dot" cx="164" cy="24" r="3.2" fill="#6BB98D"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="col col--lead col--center col--right">
+                            <nav class="main-menu" aria-label="Hauptnavigation">
+                                <ul>
+                                    <li class="active">
+                                        <button type="button" class="main-menu__link" data-nav="scenes" data-action="go-slide" data-slide="0" aria-current="page">Szenen</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="main-menu__link" data-nav="configurator" data-action="open-configurator">Raum-Finder</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="main-menu__link" data-nav="info" data-action="open-info">Philosophie</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="main-menu__link" data-nav="contact" data-action="open-contact">Kontakt</button>
+                                    </li>
+                                </ul>
+                            </nav>
+                            <button type="button" class="button button--top" data-action="open-contact">Projekt anfragen</button>
+                        </div>
+
+                        <div class="col col--center">
+                            <button type="button" class="submenu anim-menu-btn" id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="overlay-menu">
+                                <i class="anim-menu-btn__icon anim-menu-btn__icon--close" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Vertical Side Pagination Rail -->
+                <aside class="scene-rail" aria-label="Szenen-Navigation">
+                    <button type="button" class="scene-rail__item is-active" data-action="go-slide" data-slide="0" aria-label="Szene 1: Grow" aria-current="true">
+                        <span class="scene-rail__label">Grow</span>
+                        <span class="scene-rail__dot" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="scene-rail__item" data-action="go-slide" data-slide="1" aria-label="Szene 2: Wood">
+                        <span class="scene-rail__label">Wood</span>
+                        <span class="scene-rail__dot" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="scene-rail__item" data-action="go-slide" data-slide="2" aria-label="Szene 3: Leaf">
+                        <span class="scene-rail__label">Leaf</span>
+                        <span class="scene-rail__dot" aria-hidden="true"></span>
+                    </button>
+                </aside>
+
+                <!-- Bottom HUD: Rolling Odometer Counter, Scroll Cue, Prev/Next Controls -->
+                <footer class="header-bottom">
+                    <div class="scene-counter" aria-label="Aktuelle Szene">
+                        <span class="sr-only" id="scene-sr-status">Szene 1 von 3: Grow</span>
+                        <span class="scene-counter__current" aria-hidden="true">
+                            <span>0</span>
+                            <span class="scene-counter__reel" id="scene-reel">
+                                <span>1</span>
+                                <span>2</span>
+                                <span>3</span>
+                            </span>
+                        </span>
+                        <span class="scene-counter__track" aria-hidden="true">
+                            <span class="scene-counter__fill" id="scene-progress"></span>
+                        </span>
+                        <span class="scene-counter__total" aria-hidden="true">03</span>
+                        <span class="scene-counter__name" id="scene-name" aria-hidden="true">Grow</span>
+                    </div>
+
+                    <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Zur nächsten Szene scrollen">
+                        <span class="scroll-cue__text" id="scroll-cue-text">Scrollen</span>
+                        <span class="scroll-cue__line" aria-hidden="true"></span>
+                    </button>
+
+                    <div class="scene-controls" aria-label="Szene wechseln">
+                        <button type="button" class="scene-controls__btn" id="btn-prev" aria-label="Vorherige Szene" disabled>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 10L8 5.5L12.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="scene-controls__btn" id="btn-next" aria-label="Nächste Szene">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 6L8 10.5L12.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+        <!-- 3 Separated Depth Planes per Scene (Ganz hinten / Mittel / Nah) + Directional Hero Content -->
+        <div class="swiper-wrapper">
+
+            <!-- Szene 01: GROW -->
+            <section class="swiper-slide slider__item" data-theme="grow" aria-label="Szene 1: Grow">
+                <!-- Ebene 1: Ganz hinten (bewegt sich am langsamsten) -->
+                <div class="slider__layer slider__layer--back" data-swiper-parallax="52%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.16" data-bg-webp="img/slides/slide-1-layer-back.webp?v=5" data-bg-fallback="img/slides/slide-1-layer-back.jpg"></div>
+                </div>
+                <div class="slider__mist" aria-hidden="true"></div>
+
+                <!-- Ebene 2: Mittelgrund (scharf ausgeschnittenes Hauptmotiv) -->
+                <div class="slider__layer slider__layer--middle" data-swiper-parallax="24%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.78" data-bg-webp="img/slides/slide-1-layer-middle.webp?v=11" data-bg-fallback="img/slides/slide-1-layer-middle.png?v=11"></div>
+                </div>
+                <div class="slider__vignette" aria-hidden="true"></div>
+
+                <!-- Ebene 3: Nah / Vordergrund (gleitet am schnellsten an der Kamera vorbei) -->
+                <div class="slider__layer slider__layer--front" data-swiper-parallax="4%" data-swiper-parallax-scale="1.03">
+                    <div class="slider__layer-inner" data-depth="1.4" data-bg-webp="img/slides/slide-1-layer-front.webp?v=15" data-bg-fallback="img/slides/slide-1-layer-front.png"></div>
+                </div>
+
+                <!-- Richtungsgebundener Inhalt: beim Runterscrollen weich von unten, beim Hochscrollen von oben -->
+                <div class="slide-content container">
+                    <div class="slide-content__inner">
+                        <span class="scene-eyebrow" data-swiper-parallax="-70" data-swiper-parallax-opacity="0">01 &mdash; Vertikale Raumbegrünung</span>
+                        <h1 class="letters" data-swiper-parallax="-150" data-swiper-parallax-opacity="0">Grow</h1>
+                        <div class="slide-content__info" data-swiper-parallax="-220" data-swiper-parallax-opacity="0">
+                            <p>Pflanzen schaffen eine natürliche Atmosphäre der Ruhe und revitalisieren moderne Lebensräume nachhaltig. Entdecken Sie maßgeschneiderte Begrünungskonzepte.</p>
+                            <div class="header-content__actions">
+                                <button type="button" class="button button--main" data-action="open-contact" data-concept="GROW — Raumbegrünung">Jetzt begrünen</button>
+                                <button type="button" class="button button--ghost" data-action="open-configurator">Raum-Finder starten</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Szene 02: WOOD -->
+            <section class="swiper-slide slider__item" data-theme="wood" aria-label="Szene 2: Wood">
+                <div class="slider__layer slider__layer--back" data-swiper-parallax="52%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.16" data-bg-webp="img/slides/slide-2-layer-back.webp?v=4" data-bg-fallback="img/slides/slide-2-layer-back.jpg?v=4"></div>
+                </div>
+                <div class="slider__mist" aria-hidden="true"></div>
+
+                <div class="slider__layer slider__layer--middle" data-swiper-parallax="24%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.78" data-bg-webp="img/slides/slide-2-layer-middle.webp?v=7" data-bg-fallback="img/slides/slide-2-layer-middle.png?v=7"></div>
+                </div>
+                <div class="slider__vignette" aria-hidden="true"></div>
+
+                <div class="slider__layer slider__layer--front" data-swiper-parallax="4%" data-swiper-parallax-scale="1.03">
+                    <div class="slider__layer-inner" data-depth="1.4" data-bg-webp="img/slides/slide-2-layer-front.webp?v=7" data-bg-fallback="img/slides/slide-2-layer-front.png?v=7"></div>
+                </div>
+
+                <div class="slide-content container">
+                    <div class="slide-content__inner">
+                        <span class="scene-eyebrow" data-swiper-parallax="-70" data-swiper-parallax-opacity="0">02 &mdash; Organische Architektur</span>
+                        <h2 class="letters" data-swiper-parallax="-150" data-swiper-parallax-opacity="0">Wood</h2>
+                        <div class="slide-content__info" data-swiper-parallax="-220" data-swiper-parallax-opacity="0">
+                            <p>Natürliche Holzstrukturen, Mooslandschaften und handverlesene Texturen verleihen zeitgenössischer Architektur zeitlose Wärme im Einklang mit der Natur.</p>
+                            <div class="header-content__actions">
+                                <button type="button" class="button button--main" data-action="open-contact" data-concept="WOOD — Organische Architektur">Jetzt begrünen</button>
+                                <button type="button" class="button button--ghost" data-action="open-info" data-concept-tab="1">Konzept entdecken</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Szene 03: LEAF -->
+            <section class="swiper-slide slider__item" data-theme="leaf" aria-label="Szene 3: Leaf">
+                <div class="slider__layer slider__layer--back" data-swiper-parallax="52%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.16" data-bg-webp="img/slides/slide-3-layer-back.webp?v=4" data-bg-fallback="img/slides/slide-3-layer-back.jpg?v=4"></div>
+                </div>
+                <div class="slider__mist" aria-hidden="true"></div>
+
+                <div class="slider__layer slider__layer--middle" data-swiper-parallax="24%" data-swiper-parallax-scale="1.0">
+                    <div class="slider__layer-inner" data-depth="0.78" data-bg-webp="img/slides/slide-3-layer-middle.webp?v=8" data-bg-fallback="img/slides/slide-3-layer-middle.png?v=8"></div>
+                </div>
+                <div class="slider__vignette" aria-hidden="true"></div>
+
+                <div class="slider__layer slider__layer--front" data-swiper-parallax="4%" data-swiper-parallax-scale="1.03">
+                    <div class="slider__layer-inner" data-depth="1.4" data-bg-webp="img/slides/slide-3-layer-front.webp?v=7" data-bg-fallback="img/slides/slide-3-layer-front.png?v=7"></div>
+                </div>
+
+                <div class="slide-content container">
+                    <div class="slide-content__inner">
+                        <span class="scene-eyebrow" data-swiper-parallax="-70" data-swiper-parallax-opacity="0">03 &mdash; Filigrane Botanik</span>
+                        <h2 class="letters" data-swiper-parallax="-150" data-swiper-parallax-opacity="0">Leaf</h2>
+                        <div class="slide-content__info" data-swiper-parallax="-220" data-swiper-parallax-opacity="0">
+                            <p>Jedes Blatt fängt Licht und verwandelt es in vitale Energie &ndash; kuratierte tropische Botanik als ruhiger Gegenpol zum urbanen Alltag.</p>
+                            <div class="header-content__actions">
+                                <button type="button" class="button button--main" data-action="open-contact" data-concept="LEAF — Filigrane Botanik">Jetzt begrünen</button>
+                                <button type="button" class="button button--ghost" data-action="open-info" data-concept-tab="2">Konzept entdecken</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- 1. Full-Screen Navigation Overlay -->
+    <div class="overlay-menu" id="overlay-menu" role="dialog" aria-modal="true" aria-label="Menü" aria-hidden="true">
+        <div class="overlay-menu__backdrop" data-action="close-overlays"></div>
+        <div class="overlay-menu__panel container">
+            <div class="overlay-menu__header">
+                <span class="overlay-label">GROW Studio &mdash; Navigation</span>
+                <button type="button" class="modal-close overlay-menu__close" data-action="close-overlays" aria-label="Menü schließen">&times;</button>
+            </div>
+            <div class="overlay-menu__grid">
+                <div class="overlay-menu__scenes">
+                    <p class="overlay-label">Botanische Szenen</p>
+                    <ul class="overlay-scene-list">
+                        <li>
+                            <button type="button" class="overlay-scene-btn is-active" data-action="go-slide" data-slide="0">
+                                <span class="overlay-scene-btn__num">01</span>
+                                <span class="overlay-scene-btn__body">
+                                    <strong>Grow</strong>
+                                    <small>Vertikale Raumbegrünung &amp; Luftqualität</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="overlay-scene-btn" data-action="go-slide" data-slide="1">
+                                <span class="overlay-scene-btn__num">02</span>
+                                <span class="overlay-scene-btn__body">
+                                    <strong>Wood</strong>
+                                    <small>Mooslandschaften &amp; organische Holztexturen</small>
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="overlay-scene-btn" data-action="go-slide" data-slide="2">
+                                <span class="overlay-scene-btn__num">03</span>
+                                <span class="overlay-scene-btn__body">
+                                    <strong>Leaf</strong>
+                                    <small>Kuratierte tropische Solitärpflanzen</small>
+                                </span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="overlay-menu__meta">
+                    <p class="overlay-label">Studio &amp; Beratung</p>
+                    <p class="overlay-menu__lead">Wir verbinden zeitgenössische Innenarchitektur mit nachhaltiger Botanik &ndash; von der ersten Lichtanalyse bis zur ganzjährigen Pflege.</p>
+
+                    <div class="overlay-menu__links">
+                        <button type="button" class="button button--main" data-action="open-contact">Projekt anfragen</button>
+                        <button type="button" class="button button--ghost" data-action="open-configurator">Raum-Finder</button>
+                        <button type="button" class="button button--ghost" data-action="open-info">Philosophie</button>
+                    </div>
+
+                    <dl class="overlay-facts">
+                        <div>
+                            <dt>Navigation</dt>
+                            <dd>Mausrad, Wischen oder Pfeiltasten (&uarr; &darr;)</dd>
+                        </div>
+                        <div>
+                            <dt>Direktwahl</dt>
+                            <dd>Tasten 1, 2, 3 &middot; ESC schließt Dialoge</dd>
+                        </div>
+                        <div>
+                            <dt>Atelier</dt>
+                            <dd>München &middot; Zürich &middot; Wien</dd>
+                        </div>
+                    </dl>
+
+                    <div class="overlay-legal-links">
+                        <button type="button" class="text-link" data-action="open-legal">Impressum &amp; Datenschutz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Interactive Room & Light Configurator Modal -->
+    <div class="modal-layer" id="configurator-modal" role="dialog" aria-modal="true" aria-labelledby="configurator-title" aria-hidden="true">
+        <div class="modal-layer__backdrop" data-action="close-overlays"></div>
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-action="close-overlays" aria-label="Raum-Finder schließen">&times;</button>
+
+            <span class="overlay-label">Interaktiver Raum-Finder</span>
+            <h2 class="modal-card__title" id="configurator-title">Welches Konzept passt zu Ihrem Raum?</h2>
+            <p class="modal-card__intro">Beantworten Sie 3 kurze Fragen zu Licht, Atmosphäre und Pflege &ndash; wir ermitteln Ihre ideale botanische Linie.</p>
+
+            <div class="configurator-steps" aria-hidden="true">
+                <span class="configurator-step-bar is-done" data-step-bar="0"></span>
+                <span class="configurator-step-bar" data-step-bar="1"></span>
+                <span class="configurator-step-bar" data-step-bar="2"></span>
+            </div>
+
+            <div id="configurator-body"></div>
+
+            <div class="modal-card__footer" id="configurator-footer"></div>
+        </div>
+    </div>
+
+    <!-- 3. Studio Philosophy Modal with Clickable Concept Cards -->
+    <div class="modal-layer" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" aria-hidden="true">
+        <div class="modal-layer__backdrop" data-action="close-overlays"></div>
+        <div class="modal-card modal-card--wide">
+            <button type="button" class="modal-close" data-action="close-overlays" aria-label="Dialog schließen">&times;</button>
+
+            <span class="overlay-label">GROW Studio &mdash; Philosophie</span>
+            <h2 class="modal-card__title" id="info-modal-title">Lebendige Architektur mit Tiefenwirkung</h2>
+            <p class="modal-card__intro">Jeder Raum besitzt sein eigenes Mikroklima aus Licht, Materialität und Akustik. Wählen Sie eine Linie, um direkt zur 3D-Szene zu springen oder ein Angebot anzufragen.</p>
+
+            <div class="concept-cards">
+                <article class="concept-card is-highlighted" data-concept-card="0">
+                    <span class="concept-card__tag">01 / GROW</span>
+                    <h3>Vertikale Begrünung</h3>
+                    <p>Integrierte Pflanzenwände und Hydrokultur-Systeme verbessern Luftfeuchtigkeit und Raumakustik spürbar.</p>
+                    <ul class="concept-card__specs">
+                        <li>Automatisierte Bewässerung</li>
+                        <li>Schallabsorption bis 45%</li>
+                        <li>Für Büros, Hotels &amp; Lofts</li>
+                    </ul>
+                    <div class="concept-card__actions">
+                        <button type="button" class="button button--ghost button--sm" data-action="go-slide" data-slide="0">Szene ansehen</button>
+                        <button type="button" class="button button--main button--sm" data-action="open-contact" data-concept="GROW — Raumbegrünung">Anfragen</button>
+                    </div>
+                </article>
+
+                <article class="concept-card" data-concept-card="1">
+                    <span class="concept-card__tag">02 / WOOD</span>
+                    <h3>Organische Texturen</h3>
+                    <p>Konservierte Waldmoose, gealterte Hölzer und skulpturale Sukkulenten schaffen ruhige haptische Kontraste.</p>
+                    <ul class="concept-card__specs">
+                        <li>Nachhaltige europäische Hölzer</li>
+                        <li>Minimaler Lichtbedarf</li>
+                        <li>Handgefertigte Unikate</li>
+                    </ul>
+                    <div class="concept-card__actions">
+                        <button type="button" class="button button--ghost button--sm" data-action="go-slide" data-slide="1">Szene ansehen</button>
+                        <button type="button" class="button button--main button--sm" data-action="open-contact" data-concept="WOOD — Organische Architektur">Anfragen</button>
+                    </div>
+                </article>
+
+                <article class="concept-card" data-concept-card="2">
+                    <span class="concept-card__tag">03 / LEAF</span>
+                    <h3>Kuratierte Botanik</h3>
+                    <p>Architektonische Solitärpflanzen wie Monstera, Farne und Philodendren setzen gezielte Licht- und Schattenakzente.</p>
+                    <ul class="concept-card__specs">
+                        <li>Standortgerechte Pflanzenwahl</li>
+                        <li>Maßgefertigte Pflanzgefäße</li>
+                        <li>Optionaler Pflegeservice</li>
+                    </ul>
+                    <div class="concept-card__actions">
+                        <button type="button" class="button button--ghost button--sm" data-action="go-slide" data-slide="2">Szene ansehen</button>
+                        <button type="button" class="button button--main button--sm" data-action="open-contact" data-concept="LEAF — Filigrane Botanik">Anfragen</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="modal-card__footer">
+                <button type="button" class="button button--main" data-action="open-contact">Unverbindliche Beratung anfragen</button>
+                <button type="button" class="button button--ghost" data-action="open-configurator">Raum-Finder nutzen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Interactive Consultation / Contact Modal (Endpoint-ready + DSGVO Checkbox) -->
+    <div class="modal-layer" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" aria-hidden="true">
+        <div class="modal-layer__backdrop" data-action="close-overlays"></div>
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-action="close-overlays" aria-label="Formular schließen">&times;</button>
+
+            <div id="contact-form-view">
+                <span class="overlay-label">Erstberatung &amp; Konzept</span>
+                <h2 class="modal-card__title" id="contact-modal-title">Ihr Begrünungsprojekt starten</h2>
+                <p class="modal-card__intro">Wählen Sie Ihre bevorzugte Stilrichtung &ndash; wir melden uns innerhalb von 24 Stunden mit ersten Ideen.</p>
+
+                <!-- Optional: data-endpoint="https://formspree.io/f/IHRE-ID" für echten Server-Versand -->
+                <form id="contact-form" class="contact-form" data-endpoint="" novalidate>
+                    <fieldset class="concept-picker">
+                        <legend class="form-label">Gewünschtes Konzept</legend>
+                        <div class="concept-picker__options">
+                            <label class="chip-option">
+                                <input type="radio" name="concept" value="GROW — Raumbegrünung" checked>
+                                <span>01 Grow</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="radio" name="concept" value="WOOD — Organische Architektur">
+                                <span>02 Wood</span>
+                            </label>
+                            <label class="chip-option">
+                                <input type="radio" name="concept" value="LEAF — Filigrane Botanik">
+                                <span>03 Leaf</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label class="form-label" for="input-name">Name *</label>
+                            <input type="text" id="input-name" name="name" required autocomplete="name" placeholder="z. B. Lena Weber">
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="input-email">E-Mail *</label>
+                            <input type="email" id="input-email" name="email" required autocomplete="email" placeholder="name@beispiel.de">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" for="input-space">Raumtyp &amp; Fläche</label>
+                        <select id="input-space" name="space">
+                            <option value="Wohnraum (bis 50 m²)">Wohnraum (bis 50 m²)</option>
+                            <option value="Büro / Studio (50–250 m²)">Büro / Studio (50–250 m²)</option>
+                            <option value="Gastronomie / Hotel (> 250 m²)">Gastronomie / Hotel (&gt; 250 m²)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="form-label" for="input-message">Kurzbeschreibung</label>
+                        <textarea id="input-message" name="message" rows="3" placeholder="Lichtverhältnisse, Wünsche oder geplanter Zeitraum ..."></textarea>
+                    </div>
+
+                    <label class="form-consent">
+                        <input type="checkbox" id="input-consent" name="consent" required>
+                        <span>Ich stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage gemäß <button type="button" class="text-link" data-action="open-legal">Datenschutzhinweis</button> zu. *</span>
+                    </label>
+
+                    <p class="form-error" id="form-error" role="alert" aria-live="assertive"></p>
+
+                    <div class="modal-card__footer">
+                        <button type="submit" class="button button--main" id="contact-submit-btn">Anfrage senden</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="contact-success" id="contact-success" hidden>
+                <div class="contact-success__icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M6 14.5L11.5 20L22 8.5" stroke="#0B1A1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="overlay-label">Vielen Dank</span>
+                <h3 class="modal-card__title">Ihre Anfrage ist bereit</h3>
+                <p class="modal-card__intro" id="contact-success-summary"></p>
+                <div class="modal-card__footer">
+                    <a class="button button--main" id="contact-mailto-link" href="#">Per E-Mail-App senden</a>
+                    <button type="button" class="button button--top" data-action="close-overlays">Zurück zur Szene</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Legal & Privacy Dialog (Impressum & Datenschutz) -->
+    <div class="modal-layer" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" aria-hidden="true">
+        <div class="modal-layer__backdrop" data-action="close-overlays"></div>
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-action="close-overlays" aria-label="Rechtliche Hinweise schließen">&times;</button>
+
+            <span class="overlay-label">Rechtliches &amp; Privatsphäre</span>
+            <h2 class="modal-card__title" id="legal-modal-title">Impressum &amp; Datenschutz</h2>
+
+            <div class="legal-content">
+                <div>
+                    <h3>Impressum (Demo-Platzhalter)</h3>
+                    <p>GROW Studio für botanische Raumkonzepte &middot; Musterstraße 12 &middot; 80331 München &middot; hallo@grow-studio.example</p>
+                </div>
+                <div>
+                    <h3>100 % lokales Hosting (DSGVO-freundlich)</h3>
+                    <p>Diese Website lädt sämtliche Schriftarten (Montserrat WOFF2), Skripte (Swiper 11) und Bilddaten ausschließlich lokal. Es werden keine externen CDNs, Tracking-Cookies oder Drittanbieter-Fonts eingebunden.</p>
+                </div>
+                <div>
+                    <h3>Kontaktformular</h3>
+                    <p>Ohne konfigurierten Server-Endpoint (<code>data-endpoint</code>) verbleiben Ihre Eingaben lokal in Ihrem Browser und werden nicht automatisch an Dritte übermittelt. Über den optionalen E-Mail-Button können Sie Ihre Anfrage direkt über Ihr eigenes E-Mail-Programm versenden.</p>
+                </div>
+            </div>
+
+            <div class="modal-card__footer">
+                <button type="button" class="button button--top" data-action="close-overlays">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
