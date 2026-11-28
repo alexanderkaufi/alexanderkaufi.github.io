@@ -582,7 +582,7 @@ footer a span { margin-left: 0.35rem; }
   .contact-layout { align-items: start; }
   .contact-layout section + section { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 2rem; }
 }
-@media (max-width: 30rem) {
+@media (max-width: 34rem) {
   .nav-actions .nav-cta { display: none; }
   .appearance select { font-size: 1rem; }
 }
