@@ -202,7 +202,7 @@ button, a, select { touch-action: manipulation; }
   transition: opacity 0.45s ease;
 }
 .preview-viewport.is-ready .preview-live { opacity: 0; }
-.concept-card.is-preview-active .preview-viewport.is-ready .preview-live { opacity: 1; }
+.concept-card.is-preview-active .preview-viewport.is-ready .preview-live { opacity: 1; pointer-events: auto; }
 .concept-card.is-preview-active .preview-still { transform: scale(1.025); }
 .concept-card.is-preview-active .preview-viewport.is-ready .preview-still { opacity: 0; transform: scale(1.025); }
 .preview-badge { position: absolute; z-index: 2; right: 15px; bottom: 15px; padding: 7px 11px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; color: #fff; background: rgba(19, 26, 20, 0.58); font-size: 0.68rem; font-weight: 650; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
