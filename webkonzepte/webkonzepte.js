@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement;
   const card = document.querySelector("[data-preview-card]");
+  const previewRegion = document.querySelector("[data-preview-region]");
   const viewport = document.querySelector("[data-preview-viewport]");
   const iframe = document.querySelector(".preview-live");
   const toggle = document.querySelector("[data-preview-toggle]");
@@ -37,6 +38,7 @@
       "preview.badge": "Live-Vorschau",
       "preview.action": "Live-Vorschau laden",
       "preview.close": "Vorschau schließen",
+      "preview.loading": "Live-Vorschau wird geladen …",
       "preview.hint": "Mit Maus oder Tastatur über das Fenster fahren oder die Vorschau laden.",
       "preview.ready": "Die Live-Vorschau ist bereit. Öffne das ganze Beispiel für die vollständige Ansicht.",
       "preview.unavailable": "Die eingebettete Vorschau ist nicht verfügbar. Das Vorschaubild bleibt sichtbar; das ganze Beispiel lässt sich separat öffnen.",
@@ -73,6 +75,7 @@
       "preview.badge": "Live preview",
       "preview.action": "Load live preview",
       "preview.close": "Close preview",
+      "preview.loading": "Loading live preview …",
       "preview.hint": "Hover over or focus the window, or load the preview.",
       "preview.ready": "The live preview is ready. Open the full example to see it at full size.",
       "preview.unavailable": "The embedded preview is unavailable. The image remains visible; you can open the full example separately.",
@@ -146,20 +149,36 @@
     iframe.setAttribute("src", source);
   }
 
+  function unloadPreview() {
+    if (!iframe || !loaded) return;
+    loaded = false;
+    previewFailed = false;
+    if (viewport) viewport.classList.remove("is-ready");
+    iframe.setAttribute("aria-hidden", "true");
+    iframe.setAttribute("tabindex", "-1");
+    iframe.removeAttribute("src");
+  }
+
   function updatePreviewState() {
     if (!card || !toggle) return;
     const active = pinned || (!dismissed && (hovering || focused));
     card.classList.toggle("is-preview-active", active);
+    if (iframe) {
+      iframe.setAttribute("aria-hidden", active ? "false" : "true");
+      iframe.setAttribute("tabindex", active ? "0" : "-1");
+    }
     toggle.setAttribute("aria-pressed", pinned ? "true" : "false");
     const labelElement = toggle.querySelector("[data-i18n]");
     if (labelElement) {
       labelElement.textContent = copy[language][pinned ? "preview.close" : "preview.action"];
     }
     if (active) loadPreview();
+    else unloadPreview();
 
     if (status) {
       if (previewFailed) status.textContent = copy[language]["preview.unavailable"];
       else if (viewport && viewport.classList.contains("is-ready")) status.textContent = copy[language]["preview.ready"];
+      else if (active && loaded) status.textContent = copy[language]["preview.loading"];
       else status.textContent = copy[language]["preview.hint"];
     }
   }
@@ -177,16 +196,20 @@
   applyLanguage(localValue("portfolio-lang") || (navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "de"));
   if (year) year.textContent = String(new Date().getFullYear());
 
-  if (card) {
-    card.addEventListener("pointerenter", (event) => {
+  if (previewRegion) {
+    previewRegion.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "touch") return;
       hovering = true;
+      dismissed = false;
       updatePreviewState();
     });
-    card.addEventListener("pointerleave", () => {
+    previewRegion.addEventListener("pointerleave", () => {
       hovering = false;
       updatePreviewState();
     });
+  }
+
+  if (card) {
     card.addEventListener("focusin", () => {
       focused = true;
       dismissed = false;
@@ -216,6 +239,7 @@
 
   if (iframe) {
     iframe.addEventListener("load", () => {
+      if (!loaded || !iframe.hasAttribute("src")) return;
       try {
         const frameDocument = iframe.contentDocument;
         if (!frameDocument || !frameDocument.body) throw new Error("Preview unavailable");

@@ -18,8 +18,8 @@
     <meta property="og:image" content="https://alexanderkaufi.github.io/assets/previews/bento-box.png" />
     <link rel="icon" href="./assets/logo.png" type="image/png" />
     <title>Alexander Kaufmann — Apps, Web &amp; Digitale Werkzeuge</title>
-    <link rel="stylesheet" href="./portfolio.css?v=53" />
-    <script src="./portfolio.js?v=54" defer></script>
+    <link rel="stylesheet" href="./portfolio.css?v=54" />
+    <script src="./portfolio.js?v=55" defer></script>
   </head>
   <body class="bento-home" data-page="home">
     <a class="skip-link" href="#hauptinhalt" data-i18n="skip">Zum Inhalt springen</a>
@@ -739,9 +739,14 @@
             <!-- 7. WebKonzepte: Grow bleibt das Titelbild des Sammlungsbereichs -->
             <article class="bento-card card--half reveal" data-app="grow" data-category="web">
               <div class="app-header">
-                <div class="app-icon app-icon--cover">
+                <a
+                  class="app-icon app-icon--cover app-icon-link"
+                  href="https://kaufmann-dynamics.de/webkonzepte/"
+                  aria-label="WebKonzepte öffnen"
+                  data-i18n-aria="webConcepts.open"
+                >
                   <img src="./assets/previews/grow.jpg" width="68" height="68" alt="" loading="lazy" />
-                </div>
+                </a>
                 <div class="app-heading">
                   <div class="app-meta-row">
                     <span class="app-category" data-i18n="webConcepts.category">Web &amp; Design · Beispiele</span>
@@ -755,7 +760,12 @@
                   Eine wachsende Sammlung eigenständiger Webseitenideen und Designbeispiele. Grow ist der erste Einblick.
                 </p>
 
-                <div class="grow-frame">
+                <a
+                  class="grow-frame grow-frame-link"
+                  href="https://kaufmann-dynamics.de/webkonzepte/"
+                  aria-label="WebKonzepte öffnen"
+                  data-i18n-aria="webConcepts.open"
+                >
                   <img
                     src="./assets/previews/grow.jpg"
                     width="1376"
@@ -764,7 +774,8 @@
                     data-i18n-alt="preview.grow"
                     loading="lazy"
                   />
-                </div>
+                  <span class="grow-frame-link-label" data-i18n="webConcepts.cta">Beispiele entdecken</span>
+                </a>
               </div>
 
               <div class="card-explore-row">
