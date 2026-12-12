@@ -107,6 +107,10 @@
 
       "grow.category": "Web · Designbeispiel",
       "grow.description": "Atmosphärisches Website-Beispiel mit tiefen Pflanzenmotiven, ruhigen vertikalen Übergängen und mehrschichtiger Parallax-Tiefe.",
+      "webConcepts.category": "Web & Design · Beispiele",
+      "webConcepts.title": "WebKonzepte",
+      "webConcepts.description": "Eine wachsende Sammlung eigenständiger Webseitenideen und Designbeispiele. Grow ist der erste Einblick.",
+      "webConcepts.cta": "Beispiele entdecken",
 
       "heat.category": "Konzept · Web-Rechner",
       "heat.title": "Wärmekostenrechner",
@@ -314,6 +318,10 @@
 
       "grow.category": "Web · Design Showcase",
       "grow.description": "Atmospheric botanical website concept featuring lush forest imagery, calm vertical transitions, and multi-layered parallax depth.",
+      "webConcepts.category": "Web & Design · Examples",
+      "webConcepts.title": "WebKonzepte",
+      "webConcepts.description": "A growing collection of independent website ideas and design examples. Grow is the first preview.",
+      "webConcepts.cta": "Explore examples",
 
       "heat.category": "Concept · Web Calculator",
       "heat.title": "Heating Cost Calculator",

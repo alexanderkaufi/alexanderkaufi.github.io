@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de" data-appearance="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ef" />
+    <meta name="description" content="Eigenständige Webseitenideen und Designbeispiele von Alexander Kaufmann. Entdecke Grow als erstes Beispiel mit einer Live-Vorschau." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="WebKonzepte — Webseitenbeispiele | Alexander Kaufmann" />
+    <meta property="og:description" content="Eigenständige Webseitenideen und Designbeispiele – mit Grow als erstem Beispiel." />
+    <meta property="og:url" content="https://kaufmann-dynamics.de/webkonzepte/" />
+    <meta property="og:image" content="https://kaufmann-dynamics.de/projekte/assets/previews/grow.jpg" />
+    <link rel="icon" href="https://kaufmann-dynamics.de/projekte/assets/logo.png" type="image/png" />
+    <title>WebKonzepte — Webseitenbeispiele | Alexander Kaufmann</title>
+    <link rel="stylesheet" href="./webkonzepte.css?v=1" />
+    <script src="./webkonzepte.js?v=1" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#hauptinhalt" data-i18n="skip">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.label">
+        <a class="brand" href="https://kaufmann-dynamics.de/projekte/" aria-label="Zur Projektübersicht" data-i18n-aria="nav.brand">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span class="brand-name">Kaufmann-Dynamics</span>
+        </a>
+
+        <div class="nav-actions">
+          <a class="back-link" href="https://kaufmann-dynamics.de/projekte/" data-i18n="nav.projects">Projekte</a>
+          <div class="language-switch" role="group" aria-label="Sprache" data-i18n-aria="language.label">
+            <button type="button" data-language="de" aria-pressed="true">DE</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+          <label class="appearance">
+            <span class="visually-hidden" data-i18n="theme.label">Farbschema</span>
+            <select id="appearance-mode" aria-label="Farbschema wählen" data-i18n-aria="theme.label">
+              <option value="system" data-i18n="theme.system">System</option>
+              <option value="light" data-i18n="theme.light">Hell</option>
+              <option value="dark" data-i18n="theme.dark">Dunkel</option>
+            </select>
+          </label>
+        </div>
+      </nav>
+    </header>
+
+    <main id="hauptinhalt">
+      <section class="hero shell" aria-labelledby="page-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Web &amp; Design · Sammlung</span></p>
+        <h1 id="page-title" data-i18n="hero.title">WebKonzepte</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Eigenständige Webseitenideen, die Gestaltung und Bewegung erlebbar machen. Sieh dir eine Vorschau direkt im Browserfenster an oder öffne das Beispiel in voller Größe.</p>
+        <div class="hero-meta">
+          <span class="count-pill"><span class="count-dot" aria-hidden="true"></span><span data-i18n="hero.count">1 Beispiel</span></span>
+          <a class="hero-link" href="#beispiele" data-i18n="hero.jump">Zum Beispiel</a>
+        </div>
+      </section>
+
+      <section class="showcase-section shell" id="beispiele" aria-labelledby="showcase-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="showcase.eyebrow">Webdesign zum Erkunden</p>
+            <h2 id="showcase-title" data-i18n="showcase.title">Das erste Beispiel.</h2>
+          </div>
+          <p data-i18n="showcase.lead">Jedes Konzept erhält ein eigenes Browserfenster. Weitere Webseiten kommen hier dazu, sobald sie bereit sind.</p>
+        </div>
+
+        <article class="concept-card" data-preview-card>
+          <div class="browser-window">
+            <div class="browser-toolbar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-address">kaufmann-dynamics.de/Beispiel1/</span>
+              <span class="browser-toolbar-spacer"></span>
+            </div>
+            <div class="preview-viewport" data-preview-viewport>
+              <img class="preview-still" src="/projekte/assets/previews/grow.jpg" width="1376" height="768" alt="" data-i18n-alt="grow.imageAlt" />
+              <iframe
+                class="preview-live"
+                id="grow-preview"
+                title="Grow Live-Vorschau"
+                data-i18n-title="grow.frameTitle"
+                data-src="https://kaufmann-dynamics.de/Beispiel1/"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                sandbox="allow-scripts allow-same-origin"
+                aria-hidden="true"
+                tabindex="-1"
+              ></iframe>
+              <span class="preview-badge" data-i18n="preview.badge">Live-Vorschau</span>
+            </div>
+          </div>
+
+          <div class="concept-content">
+            <div class="concept-copy">
+              <div class="concept-meta">
+                <span class="concept-type" data-i18n="grow.category">Webdesign-Beispiel</span>
+                <span class="concept-index" data-i18n="grow.index">01 · 01</span>
+              </div>
+              <h3>Grow</h3>
+              <p data-i18n="grow.description">Ein atmosphärisches Webdesign-Beispiel mit tiefen Pflanzenmotiven, ruhigen Übergängen und mehrschichtiger Parallax-Bewegung.</p>
+            </div>
+            <div class="concept-actions">
+              <button class="preview-toggle" type="button" aria-controls="grow-preview" aria-pressed="false" data-preview-toggle>
+                <span class="button-indicator" aria-hidden="true"></span>
+                <span data-i18n="preview.action">Live-Vorschau laden</span>
+              </button>
+              <a class="open-example" href="https://kaufmann-dynamics.de/Beispiel1/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="grow.open">Ganzes Beispiel ansehen</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>
+              </a>
+            </div>
+          </div>
+          <p class="preview-status" role="status" aria-live="polite" data-preview-status data-i18n="preview.hint">Mit Maus oder Tastatur über das Fenster fahren oder die Vorschau laden.</p>
+        </article>
+      </section>
+
+      <section class="closing shell" aria-label="Zur Projektübersicht">
+        <p data-i18n="closing.text">Noch mehr Projekte entdecken?</p>
+        <a href="https://kaufmann-dynamics.de/projekte/" data-i18n="closing.link">Zur Projektübersicht</a>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span>© <span id="current-year">2026</span> Kaufmann-Dynamics</span>
+      <a href="https://kaufmann-dynamics.de/projekte/" data-i18n="footer.projects">Projekte</a>
+    </footer>
+  </body>
+</html>
