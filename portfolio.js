@@ -111,7 +111,6 @@
       "webConcepts.title": "WebKonzepte",
       "webConcepts.description": "Eine wachsende Sammlung eigenständiger Webseitenideen und Designbeispiele. Grow ist der erste Einblick.",
       "webConcepts.cta": "Beispiele entdecken",
-      "webConcepts.open": "WebKonzepte öffnen",
 
       "heat.category": "Konzept · Web-Rechner",
       "heat.title": "Wärmekostenrechner",
@@ -323,7 +322,6 @@
       "webConcepts.title": "WebKonzepte",
       "webConcepts.description": "A growing collection of independent website ideas and design examples. Grow is the first preview.",
       "webConcepts.cta": "Explore examples",
-      "webConcepts.open": "Open WebKonzepte",
 
       "heat.category": "Concept · Web Calculator",
       "heat.title": "Heating Cost Calculator",

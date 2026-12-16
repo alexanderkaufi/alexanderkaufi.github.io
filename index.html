@@ -18,8 +18,8 @@
     <meta property="og:image" content="https://alexanderkaufi.github.io/assets/previews/bento-box.png" />
     <link rel="icon" href="./assets/logo.png" type="image/png" />
     <title>Alexander Kaufmann — Apps, Web &amp; Digitale Werkzeuge</title>
-    <link rel="stylesheet" href="./portfolio.css?v=54" />
-    <script src="./portfolio.js?v=55" defer></script>
+    <link rel="stylesheet" href="./portfolio.css?v=55" />
+    <script src="./portfolio.js?v=56" defer></script>
   </head>
   <body class="bento-home" data-page="home">
     <a class="skip-link" href="#hauptinhalt" data-i18n="skip">Zum Inhalt springen</a>
@@ -737,21 +737,16 @@
             </article>
 
             <!-- 7. WebKonzepte: Grow bleibt das Titelbild des Sammlungsbereichs -->
-            <article class="bento-card card--half reveal" data-app="grow" data-category="web">
+            <a class="bento-card card--half reveal" href="/webkonzepte/" aria-labelledby="webkonzepte-title webkonzepte-cta" data-app="grow" data-category="web">
               <div class="app-header">
-                <a
-                  class="app-icon app-icon--cover app-icon-link"
-                  href="https://kaufmann-dynamics.de/webkonzepte/"
-                  aria-label="WebKonzepte öffnen"
-                  data-i18n-aria="webConcepts.open"
-                >
+                <div class="app-icon app-icon--cover">
                   <img src="./assets/previews/grow.jpg" width="68" height="68" alt="" loading="lazy" />
-                </a>
+                </div>
                 <div class="app-heading">
                   <div class="app-meta-row">
                     <span class="app-category" data-i18n="webConcepts.category">Web &amp; Design · Beispiele</span>
                   </div>
-                  <h3 class="app-title" data-i18n="webConcepts.title">WebKonzepte</h3>
+                  <h3 id="webkonzepte-title" class="app-title" data-i18n="webConcepts.title">WebKonzepte</h3>
                 </div>
               </div>
 
@@ -760,12 +755,7 @@
                   Eine wachsende Sammlung eigenständiger Webseitenideen und Designbeispiele. Grow ist der erste Einblick.
                 </p>
 
-                <a
-                  class="grow-frame grow-frame-link"
-                  href="https://kaufmann-dynamics.de/webkonzepte/"
-                  aria-label="WebKonzepte öffnen"
-                  data-i18n-aria="webConcepts.open"
-                >
+                <div class="grow-frame">
                   <img
                     src="./assets/previews/grow.jpg"
                     width="1376"
@@ -774,17 +764,16 @@
                     data-i18n-alt="preview.grow"
                     loading="lazy"
                   />
-                  <span class="grow-frame-link-label" data-i18n="webConcepts.cta">Beispiele entdecken</span>
-                </a>
+                </div>
               </div>
 
               <div class="card-explore-row">
-                <a class="card-explore-link" href="https://kaufmann-dynamics.de/webkonzepte/">
+                <span class="card-explore-link" id="webkonzepte-cta">
                   <span data-i18n="webConcepts.cta">Beispiele entdecken</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
-                </a>
+                </span>
               </div>
-            </article>
+            </a>
 
             <!-- 8. Wärmekostenrechner (Span 6) -->
             <article class="bento-card card--half reveal" data-app="heating" data-category="web">

@@ -1,11 +1,10 @@
 (() => {
   const root = document.documentElement;
-  const card = document.querySelector("[data-preview-card]");
-  const previewRegion = document.querySelector("[data-preview-region]");
   const viewport = document.querySelector("[data-preview-viewport]");
-  const iframe = document.querySelector(".preview-live");
-  const toggle = document.querySelector("[data-preview-toggle]");
-  const status = document.querySelector("[data-preview-status]");
+  const start = document.querySelector(".preview-start");
+  const dialog = document.getElementById("grow-dialog");
+  const template = document.getElementById("preview-template");
+  const website = document.querySelector(".open-example");
   const year = document.getElementById("current-year");
 
   const copy = {
@@ -21,29 +20,17 @@
       "theme.system": "System",
       "theme.light": "Hell",
       "theme.dark": "Dunkel",
-      "hero.eyebrow": "Web & Design · Sammlung",
       "hero.title": "WebKonzepte",
-      "hero.lead": "Eigenständige Webseitenideen, die Gestaltung und Bewegung erlebbar machen. Sieh dir eine Vorschau direkt im Browserfenster an oder öffne das Beispiel in voller Größe.",
-      "hero.count": "1 Beispiel",
-      "hero.jump": "Zum Beispiel",
-      "showcase.eyebrow": "Webdesign zum Erkunden",
-      "showcase.title": "Das erste Beispiel.",
-      "showcase.lead": "Jedes Konzept erhält ein eigenes Browserfenster. Weitere Webseiten kommen hier dazu, sobald sie bereit sind.",
-      "grow.imageAlt": "Grow Pflanzen-Designbeispiel",
+      "hero.mouse": "Bewege die Maus über das Bild und probiere die Website direkt aus.",
+      "hero.touch": "Tippe auf das Bild, um die Website auszuprobieren.",
       "grow.frameTitle": "Grow Live-Vorschau",
-      "grow.category": "Webdesign-Beispiel",
-      "grow.index": "01 · 01",
-      "grow.description": "Ein atmosphärisches Webdesign-Beispiel mit tiefen Pflanzenmotiven, ruhigen Übergängen und mehrschichtiger Parallax-Bewegung.",
-      "grow.open": "Ganzes Beispiel ansehen",
-      "preview.badge": "Live-Vorschau",
-      "preview.action": "Live-Vorschau laden",
-      "preview.close": "Vorschau schließen",
-      "preview.loading": "Live-Vorschau wird geladen …",
-      "preview.hint": "Mit Maus oder Tastatur über das Fenster fahren oder die Vorschau laden.",
-      "preview.ready": "Die Live-Vorschau ist bereit. Öffne das ganze Beispiel für die vollständige Ansicht.",
-      "preview.unavailable": "Die eingebettete Vorschau ist nicht verfügbar. Das Vorschaubild bleibt sichtbar; das ganze Beispiel lässt sich separat öffnen.",
-      "closing.text": "Noch mehr Projekte entdecken?",
-      "closing.link": "Zur Projektübersicht",
+      "grow.category": "Raumbegrünung",
+      "grow.open": "Website öffnen",
+      "preview.start": "Vorschau starten",
+      "preview.close": "Schließen",
+      "preview.loading": "Lädt …",
+      "preview.ready": "Live",
+      "preview.unavailable": "Vorschau nicht verfügbar",
       "footer.projects": "Projekte",
     },
     en: {
@@ -58,40 +45,24 @@
       "theme.system": "System",
       "theme.light": "Light",
       "theme.dark": "Dark",
-      "hero.eyebrow": "Web & Design · Collection",
       "hero.title": "WebKonzepte",
-      "hero.lead": "Independent website ideas that bring design and motion to life. Explore a preview right inside the browser window or open the full example.",
-      "hero.count": "1 example",
-      "hero.jump": "View example",
-      "showcase.eyebrow": "Explore web design",
-      "showcase.title": "The first example.",
-      "showcase.lead": "Each concept gets its own browser window. More websites will appear here as they are ready.",
-      "grow.imageAlt": "Grow botanical website design example",
+      "hero.mouse": "Hover over the image to try the website right here.",
+      "hero.touch": "Tap the image to try the website.",
       "grow.frameTitle": "Grow live preview",
-      "grow.category": "Website design example",
-      "grow.index": "01 · 01",
-      "grow.description": "An atmospheric website example with deep botanical imagery, calm transitions, and layered parallax motion.",
-      "grow.open": "Open the full example",
-      "preview.badge": "Live preview",
-      "preview.action": "Load live preview",
-      "preview.close": "Close preview",
-      "preview.loading": "Loading live preview …",
-      "preview.hint": "Hover over or focus the window, or load the preview.",
-      "preview.ready": "The live preview is ready. Open the full example to see it at full size.",
-      "preview.unavailable": "The embedded preview is unavailable. The image remains visible; you can open the full example separately.",
-      "closing.text": "Looking for more projects?",
-      "closing.link": "Back to projects",
+      "grow.category": "Indoor greenery",
+      "grow.open": "Open website",
+      "preview.start": "Start preview",
+      "preview.close": "Close",
+      "preview.loading": "Loading …",
+      "preview.ready": "Live",
+      "preview.unavailable": "Preview unavailable",
       "footer.projects": "Projects",
     },
   };
 
   let language = "de";
-  let pinned = false;
-  let hovering = false;
-  let focused = false;
-  let dismissed = false;
-  let loaded = false;
-  let previewFailed = false;
+  let frame = null;
+  let leaveTimer;
 
   function localValue(key) {
     try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -100,12 +71,6 @@
   function setText(key, value) {
     document.querySelectorAll('[data-i18n="' + key + '"]').forEach((element) => {
       element.textContent = value;
-    });
-    document.querySelectorAll('[data-i18n-alt="' + key + '"]').forEach((element) => {
-      element.setAttribute("alt", value);
-    });
-    document.querySelectorAll('[data-i18n-title="' + key + '"]').forEach((element) => {
-      element.setAttribute("title", value);
     });
     document.querySelectorAll('[data-i18n-aria="' + key + '"]').forEach((element) => {
       element.setAttribute("aria-label", value);
@@ -129,7 +94,10 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", button.getAttribute("data-language") === language ? "true" : "false");
     });
-    updatePreviewState();
+    if (frame) frame.title = dict["grow.frameTitle"];
+    document.querySelectorAll("[data-preview-status]").forEach((status) => {
+      if (status.dataset.state) status.textContent = dict["preview." + status.dataset.state];
+    });
     try { window.localStorage.setItem("portfolio-lang", language); } catch (_) {}
   }
 
@@ -139,48 +107,6 @@
     const select = document.getElementById("appearance-mode");
     if (select) select.value = allowed;
     try { window.localStorage.setItem("portfolio-appearance", allowed); } catch (_) {}
-  }
-
-  function loadPreview() {
-    if (!iframe || loaded) return;
-    const source = iframe.getAttribute("data-src");
-    if (!source) return;
-    loaded = true;
-    iframe.setAttribute("src", source);
-  }
-
-  function unloadPreview() {
-    if (!iframe || !loaded) return;
-    loaded = false;
-    previewFailed = false;
-    if (viewport) viewport.classList.remove("is-ready");
-    iframe.setAttribute("aria-hidden", "true");
-    iframe.setAttribute("tabindex", "-1");
-    iframe.removeAttribute("src");
-  }
-
-  function updatePreviewState() {
-    if (!card || !toggle) return;
-    const active = pinned || (!dismissed && (hovering || focused));
-    card.classList.toggle("is-preview-active", active);
-    if (iframe) {
-      iframe.setAttribute("aria-hidden", active ? "false" : "true");
-      iframe.setAttribute("tabindex", active ? "0" : "-1");
-    }
-    toggle.setAttribute("aria-pressed", pinned ? "true" : "false");
-    const labelElement = toggle.querySelector("[data-i18n]");
-    if (labelElement) {
-      labelElement.textContent = copy[language][pinned ? "preview.close" : "preview.action"];
-    }
-    if (active) loadPreview();
-    else unloadPreview();
-
-    if (status) {
-      if (previewFailed) status.textContent = copy[language]["preview.unavailable"];
-      else if (viewport && viewport.classList.contains("is-ready")) status.textContent = copy[language]["preview.ready"];
-      else if (active && loaded) status.textContent = copy[language]["preview.loading"];
-      else status.textContent = copy[language]["preview.hint"];
-    }
   }
 
   document.querySelectorAll("[data-language]").forEach((button) => {
@@ -196,58 +122,78 @@
   applyLanguage(localValue("portfolio-lang") || (navigator.language && navigator.language.toLowerCase().startsWith("en") ? "en" : "de"));
   if (year) year.textContent = String(new Date().getFullYear());
 
-  if (previewRegion) {
-    previewRegion.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "touch") return;
-      hovering = true;
-      dismissed = false;
-      updatePreviewState();
-    });
-    previewRegion.addEventListener("pointerleave", () => {
-      hovering = false;
-      updatePreviewState();
-    });
+  function setStatus(container, state) {
+    const status = container.querySelector("[data-preview-status]");
+    status.dataset.state = state;
+    status.textContent = state ? copy[language]["preview." + state] : "";
   }
 
-  if (card) {
-    card.addEventListener("focusin", () => {
-      focused = true;
-      dismissed = false;
-      updatePreviewState();
-    });
-    card.addEventListener("focusout", (event) => {
-      if (!card.contains(event.relatedTarget)) {
-        focused = false;
-        dismissed = false;
-        updatePreviewState();
-      }
-    });
+  function unloadPreview() {
+    clearTimeout(leaveTimer);
+    frame?.remove();
+    frame = null;
+    setStatus(viewport.parentElement, "");
+    setStatus(dialog, "");
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      if (pinned) {
-        pinned = false;
-        dismissed = true;
-      } else {
-        pinned = true;
-        dismissed = false;
-      }
-      updatePreviewState();
-    });
+  function closePreview(event) {
+    // Let Grow handle Escape first when its own menu or dialog is open.
+    if (event.key !== "Escape" || event.defaultPrevented || !frame) return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else {
+      unloadPreview();
+      start.focus({ preventScroll: true });
+    }
   }
 
-  if (iframe) {
-    iframe.addEventListener("load", () => {
-      if (!loaded || !iframe.hasAttribute("src")) return;
-      try {
-        const frameDocument = iframe.contentDocument;
-        if (!frameDocument || !frameDocument.body) throw new Error("Preview unavailable");
-        if (viewport) viewport.classList.add("is-ready");
-      } catch (_) {
-        previewFailed = true;
+  function loadPreview(container) {
+    const enlarged = container === dialog;
+    const header = enlarged ? dialog : viewport.parentElement;
+    const next = template.content.querySelector("iframe").cloneNode();
+    frame = next;
+    next.title = copy[language]["grow.frameTitle"];
+    next.tabIndex = -1;
+    setStatus(header, "loading");
+    next.addEventListener("load", () => {
+      if (frame !== next) return;
+      const doc = next.contentDocument;
+      if (!doc?.querySelector("main")) {
+        unloadPreview();
+        setStatus(header, "unavailable");
+        return;
       }
-      updatePreviewState();
+      doc.defaultView.addEventListener("keydown", closePreview);
+      next.classList.add("is-ready");
+      setStatus(header, "ready");
+      if (enlarged) {
+        next.tabIndex = 0;
+        next.focus();
+      }
     });
+    next.src = website.href;
+    container.append(next);
   }
+
+  viewport.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch" || dialog.open) return;
+    clearTimeout(leaveTimer);
+    if (!frame) loadPreview(viewport);
+  });
+
+  viewport.addEventListener("pointerleave", () => {
+    if (!dialog.open && frame) leaveTimer = setTimeout(unloadPreview, 500);
+  });
+
+  start.addEventListener("click", () => {
+    unloadPreview();
+    dialog.showModal();
+    loadPreview(dialog);
+  });
+  document.addEventListener("keydown", closePreview);
+  dialog.querySelector(".preview-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    unloadPreview();
+    start.focus({ preventScroll: true });
+  });
 })();
