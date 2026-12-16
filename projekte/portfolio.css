@@ -1043,12 +1043,6 @@ ul {
   object-fit: cover;
 }
 
-.app-icon-link {
-  cursor: pointer;
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
-}
-.app-icon-link:hover { transform: translateY(-2px); box-shadow: 0 11px 22px -6px rgba(15, 23, 42, 0.22); }
-
 .app-icon--glyph {
   background: var(--surface-tint);
   border-color: transparent;
@@ -1207,6 +1201,7 @@ ul {
   flex-shrink: 0;
 }
 
+.bento-card[href]:is(:hover, :focus-visible) .card-explore-link,
 .card-explore-link:hover {
   background: var(--accent-soft-hover);
   color: var(--accent-hover);
@@ -2078,28 +2073,6 @@ ul {
   overflow: hidden;
   border: 1px solid var(--line);
 }
-
-.grow-frame-link { position: relative; display: block; cursor: pointer; }
-.grow-frame-link-label {
-  position: absolute;
-  z-index: 1;
-  right: 12px;
-  bottom: 12px;
-  padding: 8px 12px;
-  border: 1px solid rgba(29, 29, 31, 0.1);
-  border-radius: 999px;
-  color: #1d1d1f;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
-  font-size: 0.74rem;
-  font-weight: 680;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.grow-frame-link:hover .grow-frame-link-label,
-.grow-frame-link:focus-visible .grow-frame-link-label { opacity: 1; transform: translateY(0); }
-@media (hover: none) { .grow-frame-link-label { opacity: 1; transform: none; } }
 
 .grow-frame img {
   width: 100%;
